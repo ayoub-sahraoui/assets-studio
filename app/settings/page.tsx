@@ -1,5 +1,5 @@
-import React from "react"
+import { SettingsView } from "@/components/shared/settings/settings-view"
 
-export default function Settings() {
-  return <div>Settings</div>
+export default function SettingsPage() {
+  return <SettingsView />
 }

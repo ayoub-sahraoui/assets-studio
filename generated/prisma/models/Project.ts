@@ -28,6 +28,9 @@ export type ProjectMinAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  artStylePrompt: string | null
+  styleAnchorUrl: string | null
+  neutralMaterialAnchorUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +39,9 @@ export type ProjectMaxAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  artStylePrompt: string | null
+  styleAnchorUrl: string | null
+  neutralMaterialAnchorUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +50,10 @@ export type ProjectCountAggregateOutputType = {
   id: number
   name: number
   description: number
+  artStylePrompt: number
+  artBible: number
+  styleAnchorUrl: number
+  neutralMaterialAnchorUrl: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +64,9 @@ export type ProjectMinAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  artStylePrompt?: true
+  styleAnchorUrl?: true
+  neutralMaterialAnchorUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +75,9 @@ export type ProjectMaxAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  artStylePrompt?: true
+  styleAnchorUrl?: true
+  neutralMaterialAnchorUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +86,10 @@ export type ProjectCountAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  artStylePrompt?: true
+  artBible?: true
+  styleAnchorUrl?: true
+  neutralMaterialAnchorUrl?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +171,10 @@ export type ProjectGroupByOutputType = {
   id: string
   name: string
   description: string | null
+  artStylePrompt: string
+  artBible: runtime.JsonValue | null
+  styleAnchorUrl: string | null
+  neutralMaterialAnchorUrl: string | null
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
@@ -180,16 +204,30 @@ export type ProjectWhereInput = {
   id?: Prisma.StringFilter<"Project"> | string
   name?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
+  artStylePrompt?: Prisma.StringFilter<"Project"> | string
+  artBible?: Prisma.JsonNullableFilter<"Project">
+  styleAnchorUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  neutralMaterialAnchorUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  documents?: Prisma.DocumentListRelationFilter
+  screens?: Prisma.ReferenceScreenListRelationFilter
+  assets?: Prisma.AssetListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  artStylePrompt?: Prisma.SortOrder
+  artBible?: Prisma.SortOrderInput | Prisma.SortOrder
+  styleAnchorUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  neutralMaterialAnchorUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  documents?: Prisma.DocumentOrderByRelationAggregateInput
+  screens?: Prisma.ReferenceScreenOrderByRelationAggregateInput
+  assets?: Prisma.AssetOrderByRelationAggregateInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -199,14 +237,25 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   name?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
+  artStylePrompt?: Prisma.StringFilter<"Project"> | string
+  artBible?: Prisma.JsonNullableFilter<"Project">
+  styleAnchorUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  neutralMaterialAnchorUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  documents?: Prisma.DocumentListRelationFilter
+  screens?: Prisma.ReferenceScreenListRelationFilter
+  assets?: Prisma.AssetListRelationFilter
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  artStylePrompt?: Prisma.SortOrder
+  artBible?: Prisma.SortOrderInput | Prisma.SortOrder
+  styleAnchorUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  neutralMaterialAnchorUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
@@ -221,6 +270,10 @@ export type ProjectScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Project"> | string
   name?: Prisma.StringWithAggregatesFilter<"Project"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  artStylePrompt?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  artBible?: Prisma.JsonNullableWithAggregatesFilter<"Project">
+  styleAnchorUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  neutralMaterialAnchorUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
 }
@@ -229,38 +282,70 @@ export type ProjectCreateInput = {
   id?: string
   name: string
   description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutProjectInput
+  screens?: Prisma.ReferenceScreenCreateNestedManyWithoutProjectInput
+  assets?: Prisma.AssetCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
   id?: string
   name: string
   description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutProjectInput
+  screens?: Prisma.ReferenceScreenUncheckedCreateNestedManyWithoutProjectInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutProjectNestedInput
+  screens?: Prisma.ReferenceScreenUpdateManyWithoutProjectNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutProjectNestedInput
+  screens?: Prisma.ReferenceScreenUncheckedUpdateManyWithoutProjectNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
   id?: string
   name: string
   description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -269,6 +354,10 @@ export type ProjectUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -277,6 +366,10 @@ export type ProjectUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -285,6 +378,10 @@ export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  artStylePrompt?: Prisma.SortOrder
+  artBible?: Prisma.SortOrder
+  styleAnchorUrl?: Prisma.SortOrder
+  neutralMaterialAnchorUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -293,6 +390,9 @@ export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  artStylePrompt?: Prisma.SortOrder
+  styleAnchorUrl?: Prisma.SortOrder
+  neutralMaterialAnchorUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -301,8 +401,16 @@ export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  artStylePrompt?: Prisma.SortOrder
+  styleAnchorUrl?: Prisma.SortOrder
+  neutralMaterialAnchorUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectScalarRelationFilter = {
+  is?: Prisma.ProjectWhereInput
+  isNot?: Prisma.ProjectWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -317,20 +425,337 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type ProjectCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDocumentsInput, Prisma.ProjectUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutDocumentsInput, Prisma.ProjectUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.ProjectUpsertWithoutDocumentsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutDocumentsInput, Prisma.ProjectUpdateWithoutDocumentsInput>, Prisma.ProjectUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type ProjectCreateNestedOneWithoutScreensInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutScreensInput, Prisma.ProjectUncheckedCreateWithoutScreensInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutScreensInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutScreensNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutScreensInput, Prisma.ProjectUncheckedCreateWithoutScreensInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutScreensInput
+  upsert?: Prisma.ProjectUpsertWithoutScreensInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutScreensInput, Prisma.ProjectUpdateWithoutScreensInput>, Prisma.ProjectUncheckedUpdateWithoutScreensInput>
+}
+
+export type ProjectCreateNestedOneWithoutAssetsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAssetsInput, Prisma.ProjectUncheckedCreateWithoutAssetsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAssetsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutAssetsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutAssetsInput, Prisma.ProjectUncheckedCreateWithoutAssetsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutAssetsInput
+  upsert?: Prisma.ProjectUpsertWithoutAssetsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutAssetsInput, Prisma.ProjectUpdateWithoutAssetsInput>, Prisma.ProjectUncheckedUpdateWithoutAssetsInput>
+}
+
+export type ProjectCreateWithoutDocumentsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  screens?: Prisma.ReferenceScreenCreateNestedManyWithoutProjectInput
+  assets?: Prisma.AssetCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  screens?: Prisma.ReferenceScreenUncheckedCreateNestedManyWithoutProjectInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutDocumentsInput, Prisma.ProjectUncheckedCreateWithoutDocumentsInput>
+}
+
+export type ProjectUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutDocumentsInput, Prisma.ProjectUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutDocumentsInput, Prisma.ProjectUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutDocumentsInput, Prisma.ProjectUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type ProjectUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  screens?: Prisma.ReferenceScreenUpdateManyWithoutProjectNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  screens?: Prisma.ReferenceScreenUncheckedUpdateManyWithoutProjectNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutScreensInput = {
+  id?: string
+  name: string
+  description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutProjectInput
+  assets?: Prisma.AssetCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutScreensInput = {
+  id?: string
+  name: string
+  description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutProjectInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutScreensInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutScreensInput, Prisma.ProjectUncheckedCreateWithoutScreensInput>
+}
+
+export type ProjectUpsertWithoutScreensInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutScreensInput, Prisma.ProjectUncheckedUpdateWithoutScreensInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutScreensInput, Prisma.ProjectUncheckedCreateWithoutScreensInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutScreensInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutScreensInput, Prisma.ProjectUncheckedUpdateWithoutScreensInput>
+}
+
+export type ProjectUpdateWithoutScreensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutProjectNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutScreensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutProjectNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutAssetsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentCreateNestedManyWithoutProjectInput
+  screens?: Prisma.ReferenceScreenCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutAssetsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  artStylePrompt?: string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: string | null
+  neutralMaterialAnchorUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutProjectInput
+  screens?: Prisma.ReferenceScreenUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutAssetsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAssetsInput, Prisma.ProjectUncheckedCreateWithoutAssetsInput>
+}
+
+export type ProjectUpsertWithoutAssetsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutAssetsInput, Prisma.ProjectUncheckedUpdateWithoutAssetsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutAssetsInput, Prisma.ProjectUncheckedCreateWithoutAssetsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutAssetsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutAssetsInput, Prisma.ProjectUncheckedUpdateWithoutAssetsInput>
+}
+
+export type ProjectUpdateWithoutAssetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUpdateManyWithoutProjectNestedInput
+  screens?: Prisma.ReferenceScreenUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutAssetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artStylePrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  artBible?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neutralMaterialAnchorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutProjectNestedInput
+  screens?: Prisma.ReferenceScreenUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+
+/**
+ * Count Type ProjectCountOutputType
+ */
+
+export type ProjectCountOutputType = {
+  documents: number
+  screens: number
+  assets: number
+}
+
+export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  documents?: boolean | ProjectCountOutputTypeCountDocumentsArgs
+  screens?: boolean | ProjectCountOutputTypeCountScreensArgs
+  assets?: boolean | ProjectCountOutputTypeCountAssetsArgs
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectCountOutputType
+   */
+  select?: Prisma.ProjectCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DocumentWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountScreensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReferenceScreenWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountAssetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssetWhereInput
+}
 
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   description?: boolean
+  artStylePrompt?: boolean
+  artBible?: boolean
+  styleAnchorUrl?: boolean
+  neutralMaterialAnchorUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  documents?: boolean | Prisma.Project$documentsArgs<ExtArgs>
+  screens?: boolean | Prisma.Project$screensArgs<ExtArgs>
+  assets?: boolean | Prisma.Project$assetsArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   description?: boolean
+  artStylePrompt?: boolean
+  artBible?: boolean
+  styleAnchorUrl?: boolean
+  neutralMaterialAnchorUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -339,6 +764,10 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   name?: boolean
   description?: boolean
+  artStylePrompt?: boolean
+  artBible?: boolean
+  styleAnchorUrl?: boolean
+  neutralMaterialAnchorUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -347,19 +776,39 @@ export type ProjectSelectScalar = {
   id?: boolean
   name?: boolean
   description?: boolean
+  artStylePrompt?: boolean
+  artBible?: boolean
+  styleAnchorUrl?: boolean
+  neutralMaterialAnchorUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "artStylePrompt" | "artBible" | "styleAnchorUrl" | "neutralMaterialAnchorUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  documents?: boolean | Prisma.Project$documentsArgs<ExtArgs>
+  screens?: boolean | Prisma.Project$screensArgs<ExtArgs>
+  assets?: boolean | Prisma.Project$assetsArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
-  objects: {}
+  objects: {
+    documents: Prisma.$DocumentPayload<ExtArgs>[]
+    screens: Prisma.$ReferenceScreenPayload<ExtArgs>[]
+    assets: Prisma.$AssetPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     description: string | null
+    artStylePrompt: string
+    artBible: runtime.JsonValue | null
+    styleAnchorUrl: string | null
+    neutralMaterialAnchorUrl: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["project"]>
@@ -756,6 +1205,9 @@ readonly fields: ProjectFieldRefs;
  */
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  documents<T extends Prisma.Project$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  screens<T extends Prisma.Project$screensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$screensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReferenceScreenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assets<T extends Prisma.Project$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -788,6 +1240,10 @@ export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'String'>
   readonly name: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
+  readonly artStylePrompt: Prisma.FieldRef<"Project", 'String'>
+  readonly artBible: Prisma.FieldRef<"Project", 'Json'>
+  readonly styleAnchorUrl: Prisma.FieldRef<"Project", 'String'>
+  readonly neutralMaterialAnchorUrl: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }
@@ -807,6 +1263,10 @@ export type ProjectFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Project to fetch.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -825,6 +1285,10 @@ export type ProjectFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Project to fetch.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -842,6 +1306,10 @@ export type ProjectFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
   /**
    * Filter, which Project to fetch.
    */
@@ -891,6 +1359,10 @@ export type ProjectFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter, which Project to fetch.
    */
   where?: Prisma.ProjectWhereInput
@@ -938,6 +1410,10 @@ export type ProjectFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
   /**
    * Filter, which Projects to fetch.
    */
@@ -987,6 +1463,10 @@ export type ProjectCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * The data needed to create a Project.
    */
   data: Prisma.XOR<Prisma.ProjectCreateInput, Prisma.ProjectUncheckedCreateInput>
@@ -1034,6 +1514,10 @@ export type ProjectUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
   /**
    * The data needed to update a Project.
    */
@@ -1101,6 +1585,10 @@ export type ProjectUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * The filter to search for the Project to update in case it exists.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -1127,6 +1615,10 @@ export type ProjectDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  /**
    * Filter which Project to delete.
    */
   where: Prisma.ProjectWhereUniqueInput
@@ -1147,6 +1639,78 @@ export type ProjectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Project.documents
+ */
+export type Project$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Document
+   */
+  select?: Prisma.DocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Document
+   */
+  omit?: Prisma.DocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DocumentInclude<ExtArgs> | null
+  where?: Prisma.DocumentWhereInput
+  orderBy?: Prisma.DocumentOrderByWithRelationInput | Prisma.DocumentOrderByWithRelationInput[]
+  cursor?: Prisma.DocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * Project.screens
+ */
+export type Project$screensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReferenceScreen
+   */
+  select?: Prisma.ReferenceScreenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReferenceScreen
+   */
+  omit?: Prisma.ReferenceScreenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReferenceScreenInclude<ExtArgs> | null
+  where?: Prisma.ReferenceScreenWhereInput
+  orderBy?: Prisma.ReferenceScreenOrderByWithRelationInput | Prisma.ReferenceScreenOrderByWithRelationInput[]
+  cursor?: Prisma.ReferenceScreenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReferenceScreenScalarFieldEnum | Prisma.ReferenceScreenScalarFieldEnum[]
+}
+
+/**
+ * Project.assets
+ */
+export type Project$assetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Asset
+   */
+  select?: Prisma.AssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Asset
+   */
+  omit?: Prisma.AssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssetInclude<ExtArgs> | null
+  where?: Prisma.AssetWhereInput
+  orderBy?: Prisma.AssetOrderByWithRelationInput | Prisma.AssetOrderByWithRelationInput[]
+  cursor?: Prisma.AssetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssetScalarFieldEnum | Prisma.AssetScalarFieldEnum[]
+}
+
+/**
  * Project without action
  */
 export type ProjectDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1158,4 +1722,8 @@ export type ProjectDefaultArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Project
    */
   omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
 }

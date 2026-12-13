@@ -51,7 +51,14 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Project: 'Project'
+  Project: 'Project',
+  Document: 'Document',
+  ReferenceScreen: 'ReferenceScreen',
+  Asset: 'Asset',
+  AssetPart: 'AssetPart',
+  AssetVariant: 'AssetVariant',
+  AssetRevision: 'AssetRevision',
+  WorkspaceSettings: 'WorkspaceSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -74,11 +81,163 @@ export const ProjectScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  artStylePrompt: 'artStylePrompt',
+  artBible: 'artBible',
+  styleAnchorUrl: 'styleAnchorUrl',
+  neutralMaterialAnchorUrl: 'neutralMaterialAnchorUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const DocumentScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  parentId: 'parentId',
+  title: 'title',
+  icon: 'icon',
+  templateCode: 'templateCode',
+  isFavorite: 'isFavorite',
+  sortOrder: 'sortOrder',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const ReferenceScreenScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description',
+  source: 'source',
+  prompt: 'prompt',
+  imageUrl: 'imageUrl',
+  width: 'width',
+  height: 'height',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReferenceScreenScalarFieldEnum = (typeof ReferenceScreenScalarFieldEnum)[keyof typeof ReferenceScreenScalarFieldEnum]
+
+
+export const AssetScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  screenId: 'screenId',
+  code: 'code',
+  name: 'name',
+  track: 'track',
+  category: 'category',
+  structureRole: 'structureRole',
+  status: 'status',
+  isLocked: 'isLocked',
+  visualDescription: 'visualDescription',
+  depthPlan: 'depthPlan',
+  cropExclusions: 'cropExclusions',
+  materials: 'materials',
+  viewpoint: 'viewpoint',
+  backdrop: 'backdrop',
+  useProjectStyle: 'useProjectStyle',
+  negativePrompt: 'negativePrompt',
+  complexity: 'complexity',
+  widthM: 'widthM',
+  heightM: 'heightM',
+  depthM: 'depthM',
+  gridSnapM: 'gridSnapM',
+  pivot: 'pivot',
+  scenePlacement: 'scenePlacement',
+  roi: 'roi',
+  cropDataUrl: 'cropDataUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssetScalarFieldEnum = (typeof AssetScalarFieldEnum)[keyof typeof AssetScalarFieldEnum]
+
+
+export const AssetPartScalarFieldEnum = {
+  id: 'id',
+  assetId: 'assetId',
+  name: 'name',
+  role: 'role',
+  attachTo: 'attachTo',
+  prompt: 'prompt',
+  generateSeparately: 'generateSeparately',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type AssetPartScalarFieldEnum = (typeof AssetPartScalarFieldEnum)[keyof typeof AssetPartScalarFieldEnum]
+
+
+export const AssetVariantScalarFieldEnum = {
+  id: 'id',
+  assetId: 'assetId',
+  label: 'label',
+  promptDelta: 'promptDelta',
+  compiledPrompt: 'compiledPrompt',
+  seed: 'seed',
+  imageUrl: 'imageUrl',
+  cutoutUrl: 'cutoutUrl',
+  turnaroundUrl: 'turnaroundUrl',
+  imageWidth: 'imageWidth',
+  imageHeight: 'imageHeight',
+  qaScore: 'qaScore',
+  qaPassed: 'qaPassed',
+  qaReport: 'qaReport',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+} as const
+
+export type AssetVariantScalarFieldEnum = (typeof AssetVariantScalarFieldEnum)[keyof typeof AssetVariantScalarFieldEnum]
+
+
+export const AssetRevisionScalarFieldEnum = {
+  id: 'id',
+  variantId: 'variantId',
+  revisionNumber: 'revisionNumber',
+  kind: 'kind',
+  instruction: 'instruction',
+  seed: 'seed',
+  imageUrl: 'imageUrl',
+  cutoutUrl: 'cutoutUrl',
+  turnaroundUrl: 'turnaroundUrl',
+  imageWidth: 'imageWidth',
+  imageHeight: 'imageHeight',
+  compiledPrompt: 'compiledPrompt',
+  qaScore: 'qaScore',
+  qaPassed: 'qaPassed',
+  qaReport: 'qaReport',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+} as const
+
+export type AssetRevisionScalarFieldEnum = (typeof AssetRevisionScalarFieldEnum)[keyof typeof AssetRevisionScalarFieldEnum]
+
+
+export const WorkspaceSettingsScalarFieldEnum = {
+  id: 'id',
+  geminiApiKey: 'geminiApiKey',
+  textModel: 'textModel',
+  imageModel: 'imageModel',
+  imageResolution: 'imageResolution',
+  runVisionQa: 'runVisionQa',
+  autoRetryQa: 'autoRetryQa',
+  qaPassThreshold: 'qaPassThreshold',
+  defaultTrack: 'defaultTrack',
+  defaultBackdrop: 'defaultBackdrop',
+  defaultViewpoint: 'defaultViewpoint',
+  defaultArtStyle: 'defaultArtStyle',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkspaceSettingsScalarFieldEnum = (typeof WorkspaceSettingsScalarFieldEnum)[keyof typeof WorkspaceSettingsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -89,12 +248,36 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {

@@ -1,0 +1,5 @@
+- [x] Add assets lock/unlock functionality
+- [x] Refine the UI/UX in the left panel in the studio
+- [x] Add the variant preview in the asset properties panel
+- [x] After assets regeneration the preveion ones must stay preserved
+- [x] there is a bug related to the ROIs in the map

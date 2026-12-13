@@ -46,3 +46,38 @@ export { Prisma }
  * 
  */
 export type Project = Prisma.ProjectModel
+/**
+ * Model Document
+ * 
+ */
+export type Document = Prisma.DocumentModel
+/**
+ * Model ReferenceScreen
+ * 
+ */
+export type ReferenceScreen = Prisma.ReferenceScreenModel
+/**
+ * Model Asset
+ * 
+ */
+export type Asset = Prisma.AssetModel
+/**
+ * Model AssetPart
+ * 
+ */
+export type AssetPart = Prisma.AssetPartModel
+/**
+ * Model AssetVariant
+ * 
+ */
+export type AssetVariant = Prisma.AssetVariantModel
+/**
+ * Model AssetRevision
+ * 
+ */
+export type AssetRevision = Prisma.AssetRevisionModel
+/**
+ * Model WorkspaceSettings
+ * 
+ */
+export type WorkspaceSettings = Prisma.WorkspaceSettingsModel

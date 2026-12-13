@@ -9,4 +9,11 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Project'
+export type * from './models/Document'
+export type * from './models/ReferenceScreen'
+export type * from './models/Asset'
+export type * from './models/AssetPart'
+export type * from './models/AssetVariant'
+export type * from './models/AssetRevision'
+export type * from './models/WorkspaceSettings'
 export type * from './commonInputTypes'
